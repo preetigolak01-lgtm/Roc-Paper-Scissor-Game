@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rock Paper Scissors Game</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .game-container {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            border-radius: 15px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            margin-bottom: 15px;
+        }
+
+        .choices button {
+            font-size: 18px;
+            padding: 10px 20px;
+            margin: 8px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .choices button:hover {
+            transform: scale(1.1);
+        }
+
+        .rock { background: #ff7675; }
+        .paper { background: #74b9ff; }
+        .scissors { background: #55efc4; }
+
+        .result {
+            margin: 20px 0;
+            font-size: 18px;
+            min-height: 50px;
+        }
+
+        .score {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 15px;
+            font-size: 16px;
+        }
+
+        .reset {
+            margin-top: 20px;
+            padding: 8px 18px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            background: #ffeaa7;
+            color: #2d3436;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="game-container">
+    <h1>✊✋✌️ Rock Paper Scissors</h1>
+
+    <div class="choices">
+        <button class="rock" onclick="playGame('Rock')">✊ Rock</button>
+        <button class="paper" onclick="playGame('Paper')">✋ Paper</button>
+        <button class="scissors" onclick="playGame('Scissors')">✌️ Scissors</button>
+    </div>
+
+    <div class="result" id="result">
+        Make your move!
+    </div>
+
+    <div class="score">
+        <div>👤 You: <span id="playerScore">0</span></div>
+        <div>💻 Computer: <span id="computerScore">0</span></div>
+    </div>
+
+    <button class="reset" onclick="resetGame()">Reset Game</button>
+</div>
+
+<script>
+    let playerScore = 0;
+    let computerScore = 0;
+
+    function playGame(playerChoice) {
+        const choices = ["Rock", "Paper", "Scissors"];
+        const computerChoice = choices[Math.floor(Math.random() * 3)];
+
+        let resultText = `You chose ${playerChoice} | Computer chose ${computerChoice}<br>`;
+
+        if (playerChoice === computerChoice) {
+            resultText += "😐 It's a Draw!";
+        } 
+        else if (
+            (playerChoice === "Rock" && computerChoice === "Scissors") ||
+            (playerChoice === "Paper" && computerChoice === "Rock") ||
+            (playerChoice === "Scissors" && computerChoice === "Paper")
+        ) {
+            resultText += "🎉 You Win!";
+            playerScore++;
+        } 
+        else {
+            resultText += "🤖 Computer Wins!";
+            computerScore++;
+        }
+
+        document.getElementById("result").innerHTML = resultText;
+        document.getElementById("playerScore").textContent = playerScore;
+        document.getElementById("computerScore").textContent = computerScore;
+    }
+
+    function resetGame() {
+        playerScore = 0;
+        computerScore = 0;
+        document.getElementById("playerScore").textContent = 0;
+        document.getElementById("computerScore").textContent = 0;
+        document.getElementById("result").textContent = "Make your move!";
+    }
+</script>
+
+</body>
+</html>
